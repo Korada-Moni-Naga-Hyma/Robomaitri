@@ -1,0 +1,325 @@
+Panels:
+- Class: rviz_common/Displays
+  Name: Displays
+  Help Height: 0
+  Tree Height: 600
+- Class: rviz_common/Tool Properties
+  Name: Tool Properties
+Visualization Manager:
+  Class: ''
+  Name: root
+  Enabled: true
+  Value: true
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Name: Grid
+    Enabled: true
+    Value: true
+    Cell Size: 1
+    Plane Cell Count: 30
+    Color: 160; 160; 164
+    Alpha: 0.3
+    Reference Frame: <Fixed Frame>
+    Plane: XY
+  - Class: rviz_default_plugins/Map
+    Name: Map
+    Enabled: true
+    Value: true
+    Alpha: 1
+    Color Scheme: map
+    Draw Behind: true
+    Topic:
+      Depth: 1
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /robot1/map
+    Use Timestamp: false
+  - Class: rviz_common/Group
+    Name: robot1
+    Enabled: true
+    Value: true
+    Displays:
+    - Class: rviz_default_plugins/RobotModel
+      Name: robot1 model
+      Enabled: true
+      Value: true
+      Alpha: 1
+      Description Source: Topic
+      Description File: ''
+      TF Prefix: robot1
+      Visual Enabled: true
+      Collision Enabled: false
+      Description Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /robot1/robot_description
+      Update Interval: 0
+    - Class: rviz_default_plugins/LaserScan
+      Name: robot1 scan
+      Enabled: true
+      Value: true
+      Style: Points
+      Size (Pixels): 3
+      Size (m): 0.05
+      Color Transformer: FlatColor
+      Color: 0; 170; 255
+      Alpha: 1
+      Decay Time: 0
+      Position Transformer: XYZ
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /robot1/scan_viz
+      Use Fixed Frame: true
+    - Class: rviz_default_plugins/Path
+      Name: robot1 plan
+      Enabled: true
+      Value: true
+      Color: 0; 170; 255
+      Alpha: 1
+      Line Style: Billboards
+      Line Width: 0.06
+      Buffer Length: 1
+      Pose Style: None
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /robot1/plan
+    - Class: rviz_default_plugins/PoseWithCovariance
+      Name: robot1 pose
+      Enabled: true
+      Value: true
+      Shape: Arrow
+      Color: 0; 170; 255
+      Alpha: 1
+      Head Length: 0.3
+      Head Radius: 0.15
+      Shaft Length: 0.6
+      Shaft Radius: 0.06
+      Covariance:
+        Value: false
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /robot1/amcl_pose
+    - Class: nav2_rviz_plugins/ParticleCloud
+      Name: robot1 particles
+      Enabled: false
+      Value: false
+      Color: 0; 170; 255
+      Shape: Arrow (Flat)
+      Min Arrow Length: 0.02
+      Max Arrow Length: 0.3
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /robot1/particle_cloud
+    - Class: rviz_default_plugins/Map
+      Name: robot1 global costmap
+      Enabled: false
+      Value: false
+      Alpha: 0.3
+      Color Scheme: costmap
+      Draw Behind: false
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /robot1/global_costmap/costmap
+      Use Timestamp: false
+  - Class: rviz_common/Group
+    Name: robot2
+    Enabled: true
+    Value: true
+    Displays:
+    - Class: rviz_default_plugins/RobotModel
+      Name: robot2 model
+      Enabled: true
+      Value: true
+      Alpha: 1
+      Description Source: Topic
+      Description File: ''
+      TF Prefix: robot2
+      Visual Enabled: true
+      Collision Enabled: false
+      Description Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /robot2/robot_description
+      Update Interval: 0
+    - Class: rviz_default_plugins/LaserScan
+      Name: robot2 scan
+      Enabled: true
+      Value: true
+      Style: Points
+      Size (Pixels): 3
+      Size (m): 0.05
+      Color Transformer: FlatColor
+      Color: 255; 140; 0
+      Alpha: 1
+      Decay Time: 0
+      Position Transformer: XYZ
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /robot2/scan_viz
+      Use Fixed Frame: true
+    - Class: rviz_default_plugins/Path
+      Name: robot2 plan
+      Enabled: true
+      Value: true
+      Color: 255; 140; 0
+      Alpha: 1
+      Line Style: Billboards
+      Line Width: 0.06
+      Buffer Length: 1
+      Pose Style: None
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /robot2/plan
+    - Class: rviz_default_plugins/PoseWithCovariance
+      Name: robot2 pose
+      Enabled: true
+      Value: true
+      Shape: Arrow
+      Color: 255; 140; 0
+      Alpha: 1
+      Head Length: 0.3
+      Head Radius: 0.15
+      Shaft Length: 0.6
+      Shaft Radius: 0.06
+      Covariance:
+        Value: false
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /robot2/amcl_pose
+    - Class: nav2_rviz_plugins/ParticleCloud
+      Name: robot2 particles
+      Enabled: false
+      Value: false
+      Color: 255; 140; 0
+      Shape: Arrow (Flat)
+      Min Arrow Length: 0.02
+      Max Arrow Length: 0.3
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /robot2/particle_cloud
+    - Class: rviz_default_plugins/Map
+      Name: robot2 global costmap
+      Enabled: false
+      Value: false
+      Alpha: 0.3
+      Color Scheme: costmap
+      Draw Behind: false
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /robot2/global_costmap/costmap
+      Use Timestamp: false
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: map
+    Frame Rate: 30
+  Tools:
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/Measure
+    Line color: 128; 128; 0
+  - Class: rviz_default_plugins/PublishPoint
+    Single click: true
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /clicked_point
+  - Class: rviz_default_plugins/SetGoal
+    Name: Goal robot1
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /robot1/goal_pose
+  - Class: rviz_default_plugins/SetGoal
+    Name: Goal robot2
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /robot2/goal_pose
+  - Class: rviz_default_plugins/SetInitialPose
+    Name: Pose robot1
+    Covariance x: 0.25
+    Covariance y: 0.25
+    Covariance yaw: 0.0685
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /robot1/initialpose
+  - Class: rviz_default_plugins/SetInitialPose
+    Name: Pose robot2
+    Covariance x: 0.25
+    Covariance y: 0.25
+    Covariance yaw: 0.0685
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /robot2/initialpose
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Current View
+      Angle: 0
+      Scale: 35
+      X: 0
+      Y: -3
+      Near Clip Distance: 0.01
+      Target Frame: <Fixed Frame>
+      Invert Z Axis: false
+      Value: TopDownOrtho (rviz_default_plugins)
+    Saved: null
+Window Geometry:
+  Height: 900
+  Width: 1400
+  Hide Left Dock: false
+  Hide Right Dock: true
+  Displays:
+    collapsed: false
+  Tool Properties:
+    collapsed: true

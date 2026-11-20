@@ -1,0 +1,22 @@
+// RoboMaitri: oneM2M flexContainer specialization for a warehouse robot's live status.
+// Copy this file to <ACME base directory>/init/ (e.g. ~/acme/init/) before starting ACME.
+[
+    {
+        "type"      : "rbm:robSt",
+        "lname"     : "robotStatus",
+        "cnd"       : "org.robomaitri.warehouse.robotStatus",
+        "attributes": [
+            { "sname" : "rst", "lname" : "robotState",  "type" : "string",  "car" : "01" },
+            { "sname" : "px",  "lname" : "positionX",   "type" : "float",   "car" : "01" },
+            { "sname" : "py",  "lname" : "positionY",   "type" : "float",   "car" : "01" },
+            { "sname" : "yaw", "lname" : "heading",     "type" : "float",   "car" : "01" },
+            { "sname" : "tgt", "lname" : "target",      "type" : "string",  "car" : "01" },
+            { "sname" : "rte", "lname" : "route",       "type" : "list",    "ltype" : "string", "car" : "01" },
+            { "sname" : "crr", "lname" : "carrying",    "type" : "list",    "ltype" : "string", "car" : "01" },
+            { "sname" : "ld",  "lname" : "load",        "type" : "nonNegInteger", "car" : "01" },
+            { "sname" : "cap", "lname" : "capacity",    "type" : "nonNegInteger", "car" : "01" },
+            { "sname" : "bat", "lname" : "battery",     "type" : "float",   "car" : "01" },
+            { "sname" : "ts",  "lname" : "sentAt",      "type" : "float",   "car" : "01" }
+        ]
+    }
+]

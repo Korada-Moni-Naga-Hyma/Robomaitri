@@ -1,0 +1,22 @@
+# Step 5: one IN-CSE ("cloud") + one MN-CSE per warehouse zone ("edge", e.g. a MEC host).
+# Zone of a robot = from its y position. Boundary between racks B (y=-2.2) and C (y=-4.5);
+# the counter (y=-3.0) is in zone A. Adjust if your rack layout differs.
+in:
+  url: http://127.0.0.1:8080
+  csi: id-in
+  cse: cse-in
+zones:
+  A:                       # racks A, B, counter, robot1's parking spot
+    url: http://127.0.0.1:8081
+    csi: id-mn-a
+    cse: cse-mn-a
+    y_min: -3.8
+    y_max: 100.0
+  B:                       # racks C, D, E, robot2's parking spot
+    url: http://127.0.0.1:8082
+    csi: id-mn-b
+    cse: cse-mn-b
+    y_min: -100.0
+    y_max: -3.8
+hysteresis: 0.4            # metres past the boundary before handing over (no ping-pong)
+handover_grace: 5.0        # seconds the old registration is kept (make-before-break)

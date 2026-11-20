@@ -1,0 +1,10 @@
+# Named stops in the map frame (metres, radians), yaw 0 = facing +x.
+# rack_* stops are in the aisles between racks (from small_warehouse.sdf shelf poses).
+rack_A: {x: 3.8081, y: 0.0865, yaw: 0.0}
+rack_B: {x: 3.9063, y: -2.2161, yaw: 0.0}
+rack_C: {x: 3.9063, y: -4.4523, yaw: 0.0}
+rack_D: {x: 3.9063, y: -6.7267, yaw: 0.0}
+rack_E: {x: 3.9063, y: -8.8853, yaw: 0.0}
+home:   {x: 0.0, y: 0.0, yaw: 0.0}
+# Delivery point: open floor left of the racks, facing -x
+counter: {x: -4.0, y: -3.0, yaw: 3.14}

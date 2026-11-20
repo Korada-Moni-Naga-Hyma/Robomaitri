@@ -1,0 +1,6 @@
+# Spawn poses (map frame = Gazebo world frame, metres / radians).
+# Read by multi_robot_sim (spawn), multi_robot_nav (AMCL initial pose) and cooperation (agents).
+# To add a robot: add robot3 here with a free spawn spot - nothing else to change.
+robots:
+  robot1: {x: 0.0, y: 0.0, yaw: 0.0}
+  robot2: {x: 0.0, y: -5.0, yaw: 0.0}

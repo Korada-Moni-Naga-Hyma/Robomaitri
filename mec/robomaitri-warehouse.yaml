@@ -1,0 +1,731 @@
+version: 1.10.0
+name: robomaitri-warehouse
+deployment:
+  netChar:
+    latency: 50
+    latencyVariation: 10
+    latencyDistribution: Normal
+    throughputDl: 1000
+    throughputUl: 1000
+    packetLoss: 0
+  connectivity:
+    model: OPEN
+  d2d:
+    d2dMaxDistance: 100
+    disableD2dViaNetwork: false
+  domains:
+  - id: PUBLIC
+    name: PUBLIC
+    type: PUBLIC
+    netChar:
+      latency: 6
+      latencyVariation: 2
+      throughputDl: 1000
+      throughputUl: 1000
+    zones:
+    - id: PUBLIC-COMMON
+      name: PUBLIC-COMMON
+      type: COMMON
+      netChar:
+        latency: 5
+        latencyVariation: 1
+        throughputDl: 1000
+        throughputUl: 1000
+      networkLocations:
+      - id: PUBLIC-COMMON-DEFAULT
+        name: PUBLIC-COMMON-DEFAULT
+        type: DEFAULT
+        netChar:
+          latency: 1
+          latencyVariation: 1
+          throughputDl: 1000
+          throughputUl: 1000
+        physicalLocations:
+        - id: 076a8218-52de-4112-8c41-22742dd4412d
+          name: monaco-telecom
+          type: DC
+          geoData:
+            location: null
+            path: null
+            eopMode: ''
+            velocity: null
+          connected: true
+          dataNetwork:
+            dnn: internet
+            ladn: false
+            ecsp: ''
+          processes:
+          - id: 452a2696-56b5-450c-8852-672738180d65
+            name: cloud-mosquitto
+            type: CLOUD-APP
+            isExternal: false
+            userChartLocation: null
+            userChartAlternateValues: null
+            userChartGroup: null
+            image: meep-docker-registry:30001/meep-mosquitto
+            environment: ''
+            commandArguments: ''
+            commandExe: ''
+            serviceConfig: null
+            gpuConfig: null
+            cpuConfig: null
+            memoryConfig: null
+            externalConfig: null
+            netChar:
+              latency: 0
+              latencyVariation: 0
+              throughputDl: 1000
+              throughputUl: 1000
+              packetLoss: 0
+            placementId: ''
+            dependencies: []
+          netChar:
+            throughputDl: 1000
+            throughputUl: 1000
+            latency: 0
+            latencyVariation: 0
+            packetLoss: 0
+          wireless: false
+          wirelessType: ''
+          macId: ''
+          label: monaco-telecom
+          parent: dep-opt-b
+  - id: 3a43d8f6-03ed-4dc2-a3d6-b72282ee2a27
+    name: sandbox-operator
+    type: OPERATOR-CELLULAR
+    netChar:
+      latency: 6
+      latencyVariation: 2
+      throughputDl: 1000
+      throughputUl: 1000
+      packetLoss: 0
+    cellularDomainConfig:
+      mcc: null
+      mnc: null
+      defaultCellId: null
+    zones:
+    - id: sandbox-operator-COMMON
+      name: sandbox-operator-COMMON
+      type: COMMON
+      netChar:
+        latency: 5
+        latencyVariation: 1
+        throughputDl: 1000
+        throughputUl: 1000
+      networkLocations:
+      - id: sandbox-operator-COMMON-DEFAULT
+        name: sandbox-operator-COMMON-DEFAULT
+        type: DEFAULT
+        netChar:
+          latency: 1
+          latencyVariation: 1
+          throughputDl: 1000
+          throughputUl: 1000
+    - id: 226db13f-a3a0-4fa1-8a6a-c3cf239046ed
+      name: zone1
+      type: ZONE
+      netChar:
+        latency: 5
+        latencyVariation: 1
+        throughputDl: 1000
+        throughputUl: 1000
+        packetLoss: 0
+      meta:
+        display.map.color: '#E00A0A'
+      networkLocations:
+      - id: zone1-DEFAULT
+        name: zone1-DEFAULT
+        type: DEFAULT
+        netChar:
+          latency: 1
+          latencyVariation: 1
+          throughputDl: 1000
+          throughputUl: 1000
+        physicalLocations:
+        - id: ad47cda6-57a6-4150-8a96-f5864cccb110
+          name: mep1
+          type: EDGE
+          geoData:
+            location: null
+            path: null
+            eopMode: ''
+            velocity: null
+          connected: true
+          dataNetwork:
+            dnn: edn
+            ladn: false
+            ecsp: ''
+          processes:
+          - id: 88ff63c7-9c1a-4002-8713-a6c64c0099bc
+            name: mec011-1
+            type: EDGE-APP
+            isExternal: false
+            userChartLocation: null
+            userChartAlternateValues: null
+            userChartGroup: null
+            image: meep-docker-registry:30001/meep-app-enablement
+            environment: ''
+            commandArguments: ''
+            commandExe: ''
+            serviceConfig: null
+            gpuConfig: null
+            cpuConfig: null
+            memoryConfig: null
+            externalConfig: null
+            netChar:
+              latency: 0
+              latencyVariation: 0
+              throughputDl: 1000
+              throughputUl: 1000
+              packetLoss: 0
+            placementId: ''
+            dependencies: []
+          - id: 35bc751e-1c07-4b43-a33e-cc80d38a4362
+            name: mec012-1
+            type: EDGE-APP
+            isExternal: false
+            userChartLocation: null
+            userChartAlternateValues: null
+            userChartGroup: null
+            image: meep-docker-registry:30001/meep-rnis
+            environment: MEEP_SCOPE_OF_LOCALITY=MEC_HOST,MEEP_CONSUMED_LOCAL_ONLY=false
+            commandArguments: ''
+            commandExe: ''
+            serviceConfig: null
+            gpuConfig: null
+            cpuConfig: null
+            memoryConfig: null
+            externalConfig: null
+            netChar:
+              latency: 0
+              latencyVariation: 0
+              throughputDl: 1000
+              throughputUl: 1000
+              packetLoss: 0
+            placementId: ''
+            dependencies:
+            - mec011-2
+            - mec011-1
+          - id: 7dfc02db-0be6-4fba-bcad-efc8e36c2d77
+            name: mec013-1
+            type: EDGE-APP
+            isExternal: false
+            userChartLocation: null
+            userChartAlternateValues: null
+            userChartGroup: null
+            image: meep-docker-registry:30001/meep-loc-serv
+            environment: MEEP_SCOPE_OF_LOCALITY=MEC_HOST,MEEP_CONSUMED_LOCAL_ONLY=false
+            commandArguments: ''
+            commandExe: ''
+            serviceConfig: null
+            gpuConfig: null
+            cpuConfig: null
+            memoryConfig: null
+            externalConfig: null
+            netChar:
+              latency: 0
+              latencyVariation: 0
+              throughputDl: 1000
+              throughputUl: 1000
+              packetLoss: 0
+            placementId: ''
+            dependencies:
+            - mec011-2
+            - mec011-1
+          - id: f97f1365-7cac-4763-b2b4-245b020b4acd
+            name: mec021-1
+            type: EDGE-APP
+            isExternal: false
+            userChartLocation: null
+            userChartAlternateValues: null
+            userChartGroup: null
+            image: meep-docker-registry:30001/meep-ams
+            environment: MEEP_MEP_COVERAGE=mep1:zone1/mep2:zone2/mep3:zone3/mep4:zone4,MEEP_SCOPE_OF_LOCALITY=MEC_SYSTEM,MEEP_CONSUMED_LOCAL_ONLY=false
+            commandArguments: ''
+            commandExe: ''
+            serviceConfig: null
+            gpuConfig: null
+            cpuConfig: null
+            memoryConfig: null
+            externalConfig: null
+            netChar:
+              latency: 0
+              latencyVariation: 0
+              throughputDl: 1000
+              throughputUl: 1000
+              packetLoss: 0
+            placementId: ''
+            dependencies:
+            - mec011-2
+            - mec011-1
+          - id: 0f079daa-b649-4ec7-bbc2-30de32d6ac71
+            name: mec033-1
+            type: EDGE-APP
+            isExternal: false
+            userChartLocation: null
+            userChartAlternateValues: null
+            userChartGroup: null
+            image: meep-docker-registry:30001/meep-iot
+            environment: MEEP_SCOPE_OF_LOCALITY=MEC_HOST,MEEP_CONSUMED_LOCAL_ONLY=false,MEEP_BROKER="mqtt://monaco-telecom-meep-mosquitto:1883",MEEP_TOPIC="ETSI/MEC/Iot/mep1"
+            commandArguments: ''
+            commandExe: ''
+            serviceConfig: null
+            gpuConfig: null
+            cpuConfig: null
+            memoryConfig: null
+            externalConfig: null
+            netChar:
+              latency: 0
+              latencyVariation: 0
+              throughputDl: 1000
+              throughputUl: 1000
+              packetLoss: 0
+            placementId: ''
+            dependencies:
+            - mec011-2
+            - mec011-1
+          - id: cb329e00-d39d-46ed-86de-a91b4f1f46ef
+            name: mec040-1
+            type: EDGE-APP
+            isExternal: false
+            userChartLocation: null
+            userChartAlternateValues: null
+            userChartGroup: null
+            image: meep-docker-registry:30001/meep-federation
+            environment: MEEP_SCOPE_OF_LOCALITY=MEC_SYSTEM,MEEP_CONSUMED_LOCAL_ONLY=false,WEBSOCK_ETPATH=/monaco-telecom/meep-mosquitto
+            commandArguments: ''
+            commandExe: ''
+            serviceConfig: null
+            gpuConfig: null
+            cpuConfig: null
+            memoryConfig: null
+            externalConfig: null
+            netChar:
+              latency: 0
+              latencyVariation: 0
+              throughputDl: 1000
+              throughputUl: 1000
+              packetLoss: 0
+            placementId: ''
+            dependencies:
+            - mec011-2
+            - cloud-mosquitto
+            - mec011-1
+          - id: 4481c0e2-d9b2-4ec8-b0c7-5f8e73584094
+            name: mec046-1
+            type: EDGE-APP
+            isExternal: false
+            userChartLocation: null
+            userChartAlternateValues: null
+            userChartGroup: null
+            image: meep-docker-registry:30001/meep-sss
+            environment: MEEP_SCOPE_OF_LOCALITY=MEC_HOST,MEEP_CONSUMED_LOCAL_ONLY=false
+            commandArguments: ''
+            commandExe: ''
+            serviceConfig: null
+            gpuConfig: null
+            cpuConfig: null
+            memoryConfig: null
+            externalConfig: null
+            netChar:
+              latency: 0
+              latencyVariation: 0
+              throughputDl: 1000
+              throughputUl: 1000
+              packetLoss: 0
+            placementId: ''
+            dependencies:
+            - mec011-2
+            - mec011-1
+          - id: f3b971f8-cde6-42a7-884e-8c87a879862e
+            name: meep-ipe-1
+            type: EDGE-APP
+            isExternal: false
+            userChartLocation: null
+            userChartAlternateValues: null
+            userChartGroup: null
+            image: meep-docker-registry:30001/meep-ipe
+            environment: MEEP_CSE_URL="http://10.97.0.1",MEEP_CSE_PORT="8081",MEEP_CSE_ID="id-mn-a",MEEP_CSE_NAME="cse-mn-a",MEEP_CSE_USER="",MEEP_CSE_PASSWORD="",MEEP_AE_ID=CMECIPE-1
+            commandArguments: ''
+            commandExe: ''
+            serviceConfig: null
+            gpuConfig: null
+            cpuConfig: null
+            memoryConfig: null
+            externalConfig: null
+            netChar:
+              latency: 0
+              latencyVariation: 0
+              throughputDl: 1000
+              throughputUl: 1000
+              packetLoss: 0
+            placementId: ''
+            dependencies:
+            - mec033-1
+          netChar:
+            latencyDistribution: Normal
+            throughputDl: 1000
+            throughputUl: 1000
+            latency: 0
+            latencyVariation: 0
+            packetLoss: 0
+          wireless: false
+          wirelessType: ''
+          macId: ''
+          label: mep1
+          parent: zone1
+      - id: 6e140831-9bb8-4634-9c60-fa8618e4cb33
+        name: poa-zoneA
+        type: POA-5G
+        netChar:
+          latency: 1
+          latencyVariation: 1
+          throughputDl: 1000
+          throughputUl: 1000
+          packetLoss: 0
+        poa5GConfig:
+          cellId: '111111112'
+        geoData:
+          location:
+            type: Point
+            coordinates:
+            - 78.1236
+            - 17.5942042
+          radius: 60.0
+        physicalLocations:
+        - id: 88d1d6e2-9366-4738-b0de-23b6bcafdb8b
+          name: robot1
+          type: UE
+          geoData:
+            location:
+              type: Point
+              coordinates:
+              - 78.1236
+              - 17.593709
+            path: null
+            eopMode: null
+            velocity: null
+          connected: true
+          wireless: true
+          wirelessType: wifi,5g,4g,other
+          dataNetwork:
+            dnn: ''
+            ladn: false
+            ecsp: ''
+          meta:
+            display.map.icon: ion-android-bicycle
+          netChar:
+            throughputDl: 1000
+            throughputUl: 1000
+            latency: 0
+            latencyVariation: 0
+            packetLoss: 0
+          macId: 10f7e3d9f6f7
+          label: '33638580933'
+          parent: zon1-poa-5g-2
+        label: zon1-poa-5g-2
+        parent: zone1
+      label: zone1
+      parent: sandbox-operator
+    - id: 9162c96e-9163-4652-9c77-f1025806a3d1
+      name: zone2
+      type: ZONE
+      netChar:
+        latency: 5
+        latencyVariation: 1
+        throughputDl: 1000
+        throughputUl: 1000
+        packetLoss: 0
+      meta:
+        display.map.color: '#21E610'
+      networkLocations:
+      - id: zone2-DEFAULT
+        name: zone2-DEFAULT
+        type: DEFAULT
+        netChar:
+          latency: 1
+          latencyVariation: 1
+          throughputDl: 1000
+          throughputUl: 1000
+        physicalLocations:
+        - id: f3cc3151-c378-4285-82a7-45479a3a7fdb
+          name: mep2
+          type: EDGE
+          geoData:
+            location: null
+            path: null
+            eopMode: ''
+            velocity: null
+          connected: true
+          dataNetwork:
+            dnn: edn
+            ladn: false
+            ecsp: ''
+          processes:
+          - id: 921d9d30-8121-497a-8785-0563e8cb8df3
+            name: mec011-2
+            type: EDGE-APP
+            isExternal: false
+            userChartLocation: null
+            userChartAlternateValues: null
+            userChartGroup: null
+            image: meep-docker-registry:30001/meep-app-enablement
+            environment: ''
+            commandArguments: ''
+            commandExe: ''
+            serviceConfig: null
+            gpuConfig: null
+            cpuConfig: null
+            memoryConfig: null
+            externalConfig: null
+            netChar:
+              latency: 0
+              latencyVariation: 0
+              throughputDl: 1000
+              throughputUl: 1000
+              packetLoss: 0
+            placementId: ''
+            dependencies: []
+          - id: 1524bfa9-380e-4afd-a282-1b40e05c46a7
+            name: mec012-2
+            type: EDGE-APP
+            isExternal: false
+            userChartLocation: null
+            userChartAlternateValues: null
+            userChartGroup: null
+            image: meep-docker-registry:30001/meep-rnis
+            environment: MEEP_SCOPE_OF_LOCALITY=MEC_HOST,MEEP_CONSUMED_LOCAL_ONLY=false
+            commandArguments: ''
+            commandExe: ''
+            serviceConfig: null
+            gpuConfig: null
+            cpuConfig: null
+            memoryConfig: null
+            externalConfig: null
+            netChar:
+              latency: 0
+              latencyVariation: 0
+              throughputDl: 1000
+              throughputUl: 1000
+              packetLoss: 0
+            placementId: ''
+            dependencies:
+            - mec011-2
+          - id: 8f6c28ee-f7e6-49c2-ab8b-5ce4b8ea1b76
+            name: mec013-2
+            type: EDGE-APP
+            isExternal: false
+            userChartLocation: null
+            userChartAlternateValues: null
+            userChartGroup: null
+            image: meep-docker-registry:30001/meep-loc-serv
+            environment: MEEP_SCOPE_OF_LOCALITY=MEC_HOST,MEEP_CONSUMED_LOCAL_ONLY=false
+            commandArguments: ''
+            commandExe: ''
+            serviceConfig: null
+            gpuConfig: null
+            cpuConfig: null
+            memoryConfig: null
+            externalConfig: null
+            netChar:
+              latency: 0
+              latencyVariation: 0
+              throughputDl: 1000
+              throughputUl: 1000
+              packetLoss: 0
+            placementId: ''
+            dependencies:
+            - mec011-2
+          - id: 43c63346-7b1f-493b-a9d0-8ace62ebdbdd
+            name: mec021-2
+            type: EDGE-APP
+            isExternal: false
+            userChartLocation: null
+            userChartAlternateValues: null
+            userChartGroup: null
+            image: meep-docker-registry:30001/meep-ams
+            environment: MEEP_MEP_COVERAGE=mep1:zone1/mep2:zone2/mep3:zone3/mep4:zone4,MEEP_SCOPE_OF_LOCALITY=MEC_SYSTEM,MEEP_CONSUMED_LOCAL_ONLY=false
+            commandArguments: ''
+            commandExe: ''
+            serviceConfig: null
+            gpuConfig: null
+            cpuConfig: null
+            memoryConfig: null
+            externalConfig: null
+            netChar:
+              latency: 0
+              latencyVariation: 0
+              throughputDl: 1000
+              throughputUl: 1000
+              packetLoss: 0
+            placementId: ''
+            dependencies:
+            - mec011-2
+          - id: 21a007a4-165e-4562-b21e-96b66484ea58
+            name: mec033-2
+            type: EDGE-APP
+            isExternal: false
+            userChartLocation: null
+            userChartAlternateValues: null
+            userChartGroup: null
+            image: meep-docker-registry:30001/meep-iot
+            environment: MEEP_SCOPE_OF_LOCALITY=MEC_HOST,MEEP_CONSUMED_LOCAL_ONLY=false,MEEP_BROKER="mqtt://monaco-telecom-meep-mosquitto:1883",MEEP_TOPIC="ETSI/MEC/Iot/mep2"
+            commandArguments: ''
+            commandExe: ''
+            serviceConfig: null
+            gpuConfig: null
+            cpuConfig: null
+            memoryConfig: null
+            externalConfig: null
+            netChar:
+              latency: 0
+              latencyVariation: 0
+              throughputDl: 1000
+              throughputUl: 1000
+              packetLoss: 0
+            placementId: ''
+            dependencies:
+            - mec011-2
+          - id: f75d021c-2922-473c-a507-edabc26c7392
+            name: mec040-2
+            type: EDGE-APP
+            isExternal: false
+            userChartLocation: null
+            userChartAlternateValues: null
+            userChartGroup: null
+            image: meep-docker-registry:30001/meep-federation
+            environment: MEEP_SCOPE_OF_LOCALITY=MEC_HOST,MEEP_CONSUMED_LOCAL_ONLY=false,WEBSOCK_ETPATH=/monaco-telecom/meep-mosquitto
+            commandArguments: ''
+            commandExe: ''
+            serviceConfig: null
+            gpuConfig: null
+            cpuConfig: null
+            memoryConfig: null
+            externalConfig: null
+            netChar:
+              latency: 0
+              latencyVariation: 0
+              throughputDl: 1000
+              throughputUl: 1000
+              packetLoss: 0
+            placementId: ''
+            dependencies:
+            - mec011-2
+            - cloud-mosquitto
+          - id: 7f1f219f-7e56-46f6-b6a0-89df4c45d9ce
+            name: mec046-2
+            type: EDGE-APP
+            isExternal: false
+            userChartLocation: null
+            userChartAlternateValues: null
+            userChartGroup: null
+            image: meep-docker-registry:30001/meep-sss
+            environment: MEEP_SCOPE_OF_LOCALITY=MEC_HOST,MEEP_CONSUMED_LOCAL_ONLY=false
+            commandArguments: ''
+            commandExe: ''
+            serviceConfig: null
+            gpuConfig: null
+            cpuConfig: null
+            memoryConfig: null
+            externalConfig: null
+            netChar:
+              latency: 0
+              latencyVariation: 0
+              throughputDl: 1000
+              throughputUl: 1000
+              packetLoss: 0
+            placementId: ''
+            dependencies:
+            - mec011-2
+          - id: 3c70c6f1-45a2-44d3-af34-77c151e63842
+            name: meep-ipe-2
+            type: EDGE-APP
+            isExternal: false
+            userChartLocation: null
+            userChartAlternateValues: null
+            userChartGroup: null
+            image: meep-docker-registry:30001/meep-ipe
+            environment: MEEP_CSE_URL="http://10.97.0.1",MEEP_CSE_PORT="8082",MEEP_CSE_ID="id-mn-b",MEEP_CSE_NAME="cse-mn-b",MEEP_CSE_USER="",MEEP_CSE_PASSWORD="",MEEP_AE_ID=CMECIPE-1
+            commandArguments: ''
+            commandExe: ''
+            serviceConfig: null
+            gpuConfig: null
+            cpuConfig: null
+            memoryConfig: null
+            externalConfig: null
+            netChar:
+              latency: 0
+              latencyVariation: 0
+              throughputDl: 1000
+              throughputUl: 1000
+              packetLoss: 0
+            placementId: ''
+            dependencies:
+            - mec033-2
+          netChar:
+            latencyDistribution: Normal
+            throughputDl: 1000
+            throughputUl: 1000
+            latency: 0
+            latencyVariation: 0
+            packetLoss: 0
+          wireless: false
+          wirelessType: ''
+          macId: ''
+          label: mep2
+          parent: zone2
+      - id: 09ce2f13-b372-43af-a383-a0d017126f4f
+        name: poa-zoneB
+        type: POA-5G
+        netChar:
+          latency: 1
+          latencyVariation: 1
+          throughputDl: 1000
+          throughputUl: 1000
+          packetLoss: 0
+        poa5GConfig:
+          cellId: '222222221'
+        geoData:
+          location:
+            type: Point
+            coordinates:
+            - 78.1236
+            - 17.5931272
+          radius: 60.0
+        physicalLocations:
+        - id: 0e6c0a94-2ec7-470d-9a25-5e19a26f2a59
+          name: robot2
+          type: UE
+          geoData:
+            location:
+              type: Point
+              coordinates:
+              - 78.1236
+              - 17.5936277
+            path: null
+            eopMode: null
+            velocity: null
+          connected: true
+          wireless: true
+          wirelessType: wifi,5g,4g,other
+          dataNetwork:
+            dnn: ''
+            ladn: false
+            ecsp: ''
+          meta:
+            display.map.icon: ion-android-bicycle
+          netChar:
+            throughputDl: 1000
+            throughputUl: 1000
+            latency: 0
+            latencyVariation: 0
+            packetLoss: 0
+          macId: 8dc3ac1a70fc
+          label: '33647578265'
+          parent: zon2-poa-5g-1
+        label: zon2-poa-5g-1
+        parent: zone2
+      label: zone2
+      parent: sandbox-operator
+    label: sandbox-operator
+    parent: dep-opt-b
